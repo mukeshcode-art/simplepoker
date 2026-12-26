@@ -1,0 +1,11 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY package.json ./
+COPY server ./server
+COPY public ./public
+RUN mkdir data && chown node data
+USER node
+ENV PORT=3000 DB_FILE=/app/data/poker.db
+VOLUME /app/data
+EXPOSE 3000
+CMD ["node", "server/index.js"]

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern Room Poker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Limelight&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="auth" hidden>
+  <div id="faces"></div>
+  <h1>Lantern Room Poker</h1>
+  <p>Texas Hold'em with your friends, and bots for the empty seats.</p>
+  <form id="authForm">
+    <label for="name">Name<input id="name" autocomplete="username" maxlength="14" required></label>
+    <label for="password">Password<input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="100" required></label>
+    <fieldset id="avatars"><legend>Pick your character</legend></fieldset>
+    <button class="go" id="authGo"></button>
+    <button type="button" id="authSwap"></button>
+  </form>
+</section>
+<section id="lobby" hidden>
+  <header><h1>Lantern Room Poker</h1><button id="logout">Sign out</button></header>
+  <div class="cols">
+    <div>
+      <div id="hello"></div>
+      <button class="go" id="quick">Play against bots now</button>
+      <h2>Open tables</h2>
+      <div id="rooms"></div>
+      <form id="codeForm" class="row"><input id="code" aria-label="Table code" placeholder="Table code" maxlength="5" autocomplete="off" required><button>Join by code</button></form>
+      <h2>Create a table</h2>
+      <form id="newForm">
+        <label for="tname">Table name<input id="tname" maxlength="28" placeholder="Optional"></label>
+        <label for="max">Seats<select id="max"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+        <label for="stack">Starting chips<select id="stack"><option value="1000">1,000 (short)</option><option value="2000" selected>2,000</option><option value="5000">5,000 (long)</option></select></label>
+        <label for="secs">Time per turn<select id="secs"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></label>
+        <label for="bots">Fill empty seats with bots<input type="checkbox" id="bots" checked></label>
+        <label for="level">Bot difficulty<select id="level"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select></label>
+        <label for="coach">Show win chance<input type="checkbox" id="coach" checked></label>
+        <label for="open">List it in the lobby<input type="checkbox" id="open" checked></label>
+        <button class="go">Create table</button>
+      </form>
+    </div>
+    <div>
+      <h2>Leaderboard</h2>
+      <ol id="leaders"></ol>
+      <h2>Your record</h2>
+      <div id="stats"></div>
+      <h2>Your last games</h2>
+      <div id="results"></div>
+    </div>
+  </div>
+</section>
+<section id="wait" hidden>
+  <header><h1 id="waitName"></h1><button data-leave>Leave</button></header>
+  <div class="narrow">
+    <p>Share this code with your friends</p>
+    <div id="bigCode"></div>
+    <button id="copy">Copy invite link</button>
+    <h2>At the table</h2>
+    <div id="seated"></div>
+    <p id="waitNote"></p>
+    <button class="go" id="start">Start the game</button>
+    <button data-chat>Chat</button>
+  </div>
+</section>
+<div id="app" hidden>
+  <header><h1 id="roomName"></h1><div id="blinds"></div><button data-chat>Chat</button><button id="menuBtn">Menu</button></header>
+  <main id="table"><div id="felt"></div><div id="mid"><div id="board"></div><div id="pot"></div><div id="msg" role="status" aria-live="polite"></div></div><div id="seats"></div><div id="me"></div></main>
+  <section id="ctl" aria-label="Your actions"></section>
+</div>
+<dialog id="menu" aria-labelledby="mt">
+  <h2 id="mt">Menu</h2>
+  <label for="sound">Sound<input type="checkbox" id="sound"></label>
+  <button data-leave>Leave the table</button>
+  <h3>Hand rankings, best first</h3><div id="ranks"></div>
+  <h3>Hand history</h3><div id="log"></div>
+  <button class="go" data-close>Back to the table</button>
+</dialog>
+<dialog id="chat" aria-labelledby="ct">
+  <h2 id="ct">Table chat</h2>
+  <div id="lines"></div>
+  <form id="chatForm" class="row"><input id="text" aria-label="Message" maxlength="200" autocomplete="off" placeholder="Message" required><button>Send</button></form>
+  <button data-close>Close</button>
+</dialog>
+<div id="toast" role="alert"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
